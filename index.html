@@ -237,7 +237,7 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 <dl>
 <dt>航班延誤或取消</dt><dd>風大時班機可能延誤，出門前先看<a href="https://www.mkport.gov.tw/Flight/moreDeparture.aspx?1=1&MenuID=059C94DDF3E4E522">即時離站</a>。立榮訂位 <a href="tel:0225086999">02-2508-6999</a>，澎湖機場立榮櫃台 <a href="tel:069228986">06-922-8986</a>。</dd>
 <dt>跨海大橋風太大</dt><dd>12/26 直接切到強風版，留在馬公、白沙和湖西，魚好的生魚片就只能下次了。</dd>
-<dt>店家臨時公休</dt><dd>營業時間是 12/18 和 12/22 查的，冬天常臨時調整。吃飯前一天打電話最保險。</dd>
+<dt>店家臨時公休</dt><dd>營業時間是 12/18 到 12/23 查的，冬天常臨時調整。吃飯前一天打電話最保險。</dd>
 <dt>臨時要問人</dt><dd>機場 1 樓旅遊諮詢櫃台 <a href="tel:069228115">06-922-8115</a>，報案 110，救護和火警 119。</dd>
 </dl>
 </div></section>
@@ -245,7 +245,7 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 
 <footer class="band"><div class="in">
 <h2>查證來源</h2>
-<p class="lead">2026/12/18 查證，12/22 依民宿位置、想去的店和最新預報更新。車程用開源地圖估算後加成，停留時間是建議值。</p>
+<p class="lead">2026/12/18 查證，12/22 依民宿位置、想去的店和最新預報更新，12/23 加上酒吧。車程用開源地圖估算後加成，停留時間是建議值。</p>
 <ul>
 <li><a href="https://www.mkport.gov.tw/flight/FixFlight.aspx?1=1&MenuID=4360A07F8CACF595">澎湖機場：固定航班</a></li>
 <li><a href="https://www.cwa.gov.tw/V8/C/P/Warning/W25.html">氣象署：陸上強風特報與燈號標準</a></li>
@@ -255,6 +255,7 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 <li><a href="https://www.penghu-aquarium.com/information">澎湖水族館：開放時間與年度休館</a></li>
 <li><a href="https://www.profond.com.tw/en/pier3">澎坊：營業時間與免稅品提貨規定</a></li>
 <li><a href="https://smiletaiwan.cw.com.tw/article/6264">微笑台灣：澎湖魚市場與北辰市場</a></li>
+<li><a href="https://cava.tw/lifestyle/travel-food/256164">造咖：澎湖在地風格酒吧</a></li>
 <li><a href="https://smiletaiwan.cw.com.tw/article/4448">微笑台灣：二崁魚好刺身專賣店</a></li>
 <li><a href="https://www.cna.com.tw/news/aloc/202012170047.aspx">中央社：土魠、紅甘冬季漁汛</a></li>
 <li><a href="https://www.cna.com.tw/news/aloc/202607010186.aspx">中央社：海膽開放採捕期</a></li>
@@ -268,7 +269,7 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 
-// 地點：[名稱, Google 地點代碼]；民宿只有地址
+// 地點：[名稱, Google 地點代碼, 導航方式（省略就是開車）]；民宿只有地址
 const M={
 tai:['臺中國際機場'],air:['澎湖機場','ChIJK9SkLB9FbDQRAfuWHLnq9_w'],
 home:['澎湖縣馬公市鎖港一路73巷27弄8號'],
@@ -281,7 +282,8 @@ xia:['小門地質探索館','ChIJQ-d-hxtcbDQR74OD6CfamPw'],erk:['二崁聚落�
 yh:['魚好 刺身專門店','ChIJQbLgnIpbbDQR5SK6tjMOTlE'],myr:['牧羊人咖啡館','ChIJhfSgAtFbbDQRcT6e-TBepEY'],
 ymc:['一抹春百年茶園天涯海角總店','ChIJMcxyhrNbbDQRJt4jDhCMAMM'],wm:['無名麵食館','ChIJ7-uz7e1abDQRvXexsgsloTk'],
 aqu:['澎湖水族館','ChIJQbzkRzNDbDQRmkwfH2cnQec'],hyu:['海苑 活造鍋物','ChIJbecuKkxbbDQRnly_myuhrno'],
-jlc:['及林春咖啡館','ChIJjWSpRwZFbDQReuBw_ykw0K0'],zho:['鐘記燒餅','ChIJmTMQQ_JabDQRU93LjpXAK6k'],
+jlc:['及林春咖啡館','ChIJjWSpRwZFbDQReuBw_ykw0K0'],tcd:['天嚐遞酒餐酒館','ChIJgRS_Wv1RbDQRyruUcvRk8lQ','walking'],
+isl:['IsIand嶼','ChIJoSKhNORbbDQReFT-1bNveVw'],zho:['鐘記燒餅','ChIJmTMQQ_JabDQRU93LjpXAK6k'],
 tia:['澎湖天后宮','ChIJxyfssIxabDQR6fupCAwQmHg'],
 zhe:['珍海味活海鮮','ChIJk-siYO1abDQR6VyHUewJaEc'],fuy:['富園小吃','ChIJ7e99m_JabDQRg9fSnONbcuY'],
 lao:['老饕家xo醬平價海鮮','ChIJ8R06XhxbbDQRCv0MMK8lDsc'],s68:['668海鮮餐廳','ChIJhaeIFPJabDQRaJq91AYu2a0'],
@@ -291,6 +293,7 @@ const ARR='https://www.mkport.gov.tw/Flight/moreArrival.aspx?1=1&MenuID=5F8C5942
 const DEP='https://www.mkport.gov.tw/Flight/moreDeparture.aspx?1=1&MenuID=059C94DDF3E4E522';
 
 // 每一站：t 開始、e 結束、n 名稱、k 類型、d 說明、h 營業時間、p 電話、m 地點、x 其他連結、g 到下一站
+const BAR='https://lin.ee/6BQ6iet';
 const bk=[['客滿看備案','#backup']];
 const home={n:'回民宿暖一下',k:'住',m:'home'};
 const town={k:'避風',n:'天后宮、中央老街',m:'tia'};
@@ -311,7 +314,7 @@ const D=[
 hint:['今天都在室內和坑道，風再大也照走。免稅店提早逛，晚餐 17:30 一開門就吃，早點回民宿。'],
 s:[day1]},
 {d:'2026-12-26',a:'12/26',w:'六',r:'西嶼線',h:'魚市場早餐，二崁慢慢待',wx:'16–18°C，體感 9–12°C，三天裡最冷。平均風 8 級，陣風 10 級，整天都強。日落 17:22',v:['正常版','強風版'],
-hint:['06:15 出門去魚市場，下午就窩在咖啡館發呆。今天最冷，天黑前過跨海大橋回來。','不過跨海大橋，留在馬公、白沙和湖西。魚好的生魚片就吃不到了。'],
+hint:['06:15 出門去魚市場，下午就窩在咖啡館發呆。今天最冷，天黑前過跨海大橋回來。晚上走路去附近的酒吧喝一杯。','不過跨海大橋，留在馬公、白沙和湖西。魚好的生魚片就吃不到了，晚上的酒吧看風再決定。'],
 s:[[
 fish,bf,
 {t:'09:10',e:'10:00',n:'小門地質探索館、鯨魚洞',k:'戶外',d:'館內十幾分鐘就看完。鯨魚洞步道在崖邊，今天風最強，站不穩就只看館內。',h:'08:30–12:00、13:00–16:30，週二休',p:'06-998-2988',m:'xia',g:'開車約 11 分鐘'},
@@ -319,13 +322,14 @@ fish,bf,
 {t:'11:30',e:'12:30',n:'魚好 刺身專門店',k:'吃',d:'老屋裡吃生魚片，只賣澎湖手釣和定置網的當季魚，一盤就有七、八種，從顏色淺的吃起，冬天有機會吃到土魠。切好的放冷藏櫃自己拿，拿完就沒了。吃完去隔壁二馬豆花，一碗 50 元。',h:'11:30 起，賣完為止',m:'yh',g:'走路 3 分鐘'},
 {t:'12:40',e:'15:20',n:'牧羊人咖啡館',k:'下午茶',d:'三合院老屋改的咖啡館，玄武岩牆和木樑都留著，冬天坐室內。點杯拿鐵配檸檬塔或提拉米蘇，坐著發呆就好；風小的話可以上屋頂看看。有低消，一人點一杯。想看海，可以改去赤馬的一抹春茶屋，開車 10 分鐘，週六 14:00 開。',h:'10:00–18:00',p:'06-998-3565',m:'myr',x:[['一抹春茶屋','ymc']],g:'開車約 50 分鐘'},
 {...home,t:'16:10',e:'17:15',d:'先休息，晚餐早點吃。',g:'開車約 15 分鐘'},
-{t:'17:30',e:'18:40',n:'無名麵食館',k:'吃',d:'在地網友推薦的麵店，滷味和小菜最多人點，配乾麵或麻醬麵；天冷就點牛肉麵、排骨麵。老闆偶爾臨時沒開，出門前先打電話。',h:'15:30–21:00',p:'06-927-0756',m:'wm',x:bk}],
+{t:'17:30',e:'18:40',n:'無名麵食館',k:'吃',d:'在地網友推薦的麵店，滷味和小菜最多人點，配乾麵或麻醬麵；天冷就點牛肉麵、排骨麵。老闆偶爾臨時沒開，出門前先打電話。',h:'15:30–21:00',p:'06-927-0756',m:'wm',x:bk,g:'開車約 15 分鐘'},
+{...home,t:'19:00',e:'19:50',n:'回民宿放車',d:'車停民宿，休息一下，等等走路去喝一杯。',g:'走路 5–10 分鐘'},
+{t:'20:00',e:'22:30',n:'天嚐遞酒餐酒館',k:'酒吧',d:'就在鎖港，走路來回，喝了不用開車。精釀啤酒、調酒都有，還能唱歌；下酒菜點炸物拼盤或金沙小卷飯。店不大，先加 LINE 訂位，順便問 12/26 有沒有開。沒開、客滿或想去人更多的，改去市區的 Island嶼（20:00–02:00，06-921-0701），搭計程車去，單趟約 15 分鐘。',h:'19:30–01:00',p:'06-995-2932',m:'tcd',x:[['LINE 訂位',BAR],['Island嶼','isl']]}],
 [
 fish,{...bf,g:'開車約 25 分鐘'},
 {t:'09:10',e:'11:15',n:'澎湖水族館',k:'室內',d:'12 月年度館休只到 24 日，25 日起重新開放。全票 300 元。',h:'09:00–17:00，週二休',p:'06-993-3006',m:'aqu',g:'開車約 25 分鐘'},
 {t:'11:40',e:'13:30',n:'海苑活造鍋物',k:'吃',d:'活海鮮火鍋，強風天的午餐就是它。',h:'11:30–14:00、17:00–23:00',p:'06-926-0202',m:'hyu',g:'開車約 20 分鐘'},
-{t:'13:50',e:'15:55',n:'及林春咖啡館',k:'下午茶',d:'林投公園防風林裡的咖啡館，窗外就是沙灘。風大就坐室內看海，戶外座位今天別坐。連假人多，可以先用 LINE 預約。',h:'10:00–18:30',p:'06-992-3639',m:'jlc',g:'開車約 15 分鐘'},
-null,null]]},
+{t:'13:50',e:'15:55',n:'及林春咖啡館',k:'下午茶',d:'林投公園防風林裡的咖啡館，窗外就是沙灘。風大就坐室內看海，戶外座位今天別坐。連假人多，可以先用 LINE 預約。',h:'10:00–18:30',p:'06-992-3639',m:'jlc',g:'開車約 15 分鐘'}]]},
 {d:'2026-12-27',a:'12/27',w:'日',r:'回程',h:'吃完燒餅再回家',wx:'15–17°C，體感 9–11°C。平均風 7 級，陣風 9 級，清晨最強',v:['正常版'],
 hint:['睡飽一點，07:45 退房。吃完早餐買伴手禮，10:20 還車。'],
 s:[[
@@ -334,8 +338,8 @@ s:[[
 {t:'10:20',e:'10:45',n:'加油、還車',k:'機場',d:'進機場前先加滿，照租車公司約好的地點還車。',m:'air'},
 {t:'10:45',e:'11:55',n:'報到、託運、領免稅品',k:'機場',d:'收假人多，留一小時。在澎坊買了免稅品，過安檢後到登機口旁的提貨櫃台領，本人帶身分證和提貨單，最晚起飛前 20 分鐘到。帶生鮮要用密封袋加保麗龍箱，冰塊不能漏水，能不能託運先問立榮櫃台。',p:'06-922-8986'},
 {t:'11:55',e:'12:35',n:'立榮 8638，澎湖飛臺中',k:'飛機',d:'風大時班機可能延誤，出門前先看即時離站。',x:[['即時離站',DEP]]}]]}];
-// 強風版共用正常版的傍晚和晚餐
-D[1].s[1][5]=D[1].s[0][6];D[1].s[1][6]=D[1].s[0][7];
+// 強風版共用正常版的傍晚、晚餐和酒吧
+D[1].s[1].push(...D[1].s[0].slice(6));
 
 const SHOPS=[
 ['珍海味活海鮮','先看魚缸，問今天有什麼在地魚','11:00–14:30、17:00–22:00','06-926-1012','zhe'],
@@ -346,6 +350,7 @@ const SHOPS=[
 ['海苑活造鍋物','想吃熱的就來這家，活海鮮火鍋','11:30–14:00、17:00–23:00','06-926-0202','hyu']];
 const TODO=[
 ['x1','鮮食堂，12/25（五）17:30，問能不能訂位','06-926-7843'],
+['x2','天嚐遞酒，12/26（六）20:00，用 LINE 問有沒有開、能不能訂位',,BAR,'加 LINE'],
 ['bnb','跟民宿說好 12/25 約 19:00 到、12/27 07:45 退房',,'#stay','看地址'],
 ['wx','12/24 晚上看強風特報，決定 12/26 走哪一版',,'#wind','看判斷方式']];
 const PACK=[
@@ -358,8 +363,8 @@ try{const o=JSON.parse(localStorage.getItem('penghu-trip'));if(o)st={v:[0,1,2].m
 st.v=st.v.map((v,i)=>v<D[i].s.length?v:0);
 const save=()=>{try{localStorage.setItem('penghu-trip',JSON.stringify(st))}catch{}};
 
-const url=m=>M[m]?dir(M[m][0],M[m][1]):m;
-function dir(n,id){return'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(n)+(id?'&destination_place_id='+id:'')}
+const url=m=>M[m]?dir(...M[m]):m;
+function dir(n,id,mode){return'https://www.google.com/maps/dir/?api=1&travelmode='+(mode||'driving')+'&destination='+encodeURIComponent(n)+(id?'&destination_place_id='+id:'')}
 const tel=p=>p?`<a class="btn" href="tel:${p.replace(/-/g,'')}">${p}</a>`:'';
 const go=m=>m?`<a class="btn go" href="${esc(url(m))}">導航</a>`:'';
 const ext=x=>(x||[]).map(([n,u])=>`<a class="btn" href="${esc(url(u))}">${n}</a>`).join('');
