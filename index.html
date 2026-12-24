@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>澎湖冬天三天兩夜</title>
-<meta name="claude:search" content="澎湖冬天三天兩夜的手機行程表，12/25 到 12/27。每一站有時間、導航和電話，最上面會顯示下一站和倒數。可以切換正常版與強風版，勾選出發前待辦與行李，並附當季海鮮、備案餐廳、風力預報與民宿導航。也叫旅遊行程、旅行規劃、travel itinerary。深海藍綠配紅色，首圖是玄武岩與退潮的石頭路。">
-<meta name="description" content="每一站的時間、導航和電話，可切換強風版。">
+<meta name="description" content="每一站的時間、天氣、導航和電話。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#063a46">
 <meta name="apple-mobile-web-app-title" content="澎湖行程">
@@ -13,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 標題字體只下載用到的字；改標題時，新字要加進 text=，否則會退回系統字體 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap&text=%E4%B8%80%E4%B8%89%E4%BA%8C%E4%BA%9B%E4%BD%8F%E4%BE%86%E5%80%8B%E5%81%9A%E5%85%88%E5%85%8D%E5%85%A9%E5%86%8D%E5%86%AC%E5%86%B7%E5%87%BA%E5%89%8D%E5%90%83%E5%92%8C%E5%9B%9E%E5%9D%91%E5%A0%B4%E5%A4%9C%E5%A4%A7%E5%A4%A9%E5%AD%A3%E5%AE%8C%E5%AE%B6%E5%AE%BF%E5%B4%81%E5%B8%82%E5%B8%B6%E5%BA%97%E5%BE%85%E6%85%A2%E6%97%A9%E6%9C%80%E6%9F%A5%E6%B0%91%E6%B8%AF%E6%B9%96%E6%BA%90%E6%BE%8E%E7%87%92%E7%99%BC%E7%A8%85%E7%AC%AC%E7%AF%80%E7%B7%9A%E8%90%AC%E8%A5%BF%E8%AD%89%E9%80%99%E9%81%93%E9%8E%96%E9%A2%A8%E9%A4%85%E9%A4%90%E9%AD%9A%EF%BC%8C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap&text=%E4%B8%80%E4%B8%89%E4%BA%8C%E4%BA%9B%E4%BD%8F%E4%BE%86%E5%80%8B%E5%81%9A%E5%85%88%E5%85%A7%E5%85%A9%E5%86%8D%E5%86%AC%E5%87%BA%E5%89%8D%E5%8E%BB%E5%90%83%E5%9B%9E%E5%A4%9C%E5%A4%A7%E5%A4%A9%E5%AD%A3%E5%AE%8C%E5%AE%A4%E5%AE%B6%E5%AE%BF%E5%B6%BC%E5%B8%B6%E5%BE%85%E6%9C%80%E6%9F%A5%E6%B0%91%E6%B8%AF%E6%B9%96%E6%BA%90%E6%BE%8E%E7%87%92%E7%99%BC%E7%AC%AC%E7%AF%80%E8%90%AC%E8%A5%BF%E8%AD%89%E8%AE%8A%E9%80%99%E9%83%BD%E9%8E%96%E9%A2%A8%E9%A4%85%EF%BC%8C">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#0f2329;--mut:#4a6066;--line:#d3dedd;--soft:#e8f1ef;--card:#fff;--sea:#0b4f5c;--deep:#07333d;--red:#c93320;--hot:#c22e1b;--food:#b52b1a;
 --g:max(16px,5vw);--dis:"WDXL Lubrifont TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
@@ -57,11 +56,19 @@ h1{font-size:clamp(36px,11vw,66px)}
 .tabs a{display:block;text-align:center;text-decoration:none;padding:7px 4px 6px;border-radius:10px;background:var(--soft);line-height:1.25;font-size:14px}
 .tabs a b{display:block;font:700 20px/1.2 var(--num)}
 .tabs a[aria-current]{background:var(--sea);color:#fff}
-.wx{color:var(--mut);margin-top:8px}
-.ver{display:inline-grid;grid-template-columns:1fr 1fr;margin:18px 0 6px;background:var(--soft);border-radius:12px;padding:4px}
-.ver button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
-.ver button[aria-pressed=true]{background:var(--sea);color:#fff}
-.hint{color:var(--mut);font-size:15px;max-width:38em}
+.hint{max-width:38em}
+#day .hint{margin-top:10px}
+.sum{margin-top:18px;font-weight:700;max-width:38em}
+.hours{width:100%;max-width:560px;table-layout:fixed;border-collapse:separate;border-spacing:3px;margin:8px -3px 4px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.3}
+.hours th{font-weight:400;color:var(--mut)}
+.hours thead td,.hours th[scope=row]{width:42px;text-align:left;padding:0}
+.hours td{padding:5px 0}
+.hours .t{font:700 20px/1.2 var(--num)}
+.hours .g{border-radius:6px;white-space:nowrap;background:rgb(201 51 32/var(--a))}
+.g7{--a:0}.g8{--a:.1}.g9{--a:.22}.g10{--a:.4;font-weight:700}
+.hours .g11{background:var(--red);color:#fff;font-weight:700}
+.ic{display:block;width:28px;height:28px;margin:0 auto}
+.w{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;word-break:keep-all}
 
 .stops{margin-top:24px}
 .stops li{display:grid;grid-template-columns:72px minmax(0,1fr)}
@@ -97,7 +104,7 @@ h1{font-size:clamp(36px,11vw,66px)}
 .shops h4{margin:0;font-size:17px}
 
 .wind{background:var(--sea);color:#fff}
-.wind a{text-underline-offset:3px}
+.wind .btn{border-color:#ffffff80}
 .bars{display:grid;gap:18px;margin-top:22px}
 .bars li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;align-items:center}
 .bars b{font:700 19px/1.2 var(--num)}
@@ -136,6 +143,13 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="#ee5a43"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="#ee5a43" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M10.2 3.6a8.6 8.6 0 1 0 10.2 10.6A7.3 7.3 0 0 1 10.2 3.6Z" fill="#6f979c"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .7-7.94 5.7 5.7 0 0 0-10.9-1.3A4.65 4.65 0 0 0 7 18.5Z" fill="#6f979c"/></symbol>
+<symbol id="i-part" viewBox="0 0 24 24"><circle cx="15.6" cy="8.4" r="4.4" fill="#ee5a43"/><path d="M6.6 20h9a3.6 3.6 0 0 0 .6-7.15A5.1 5.1 0 0 0 6.4 11.7 4.17 4.17 0 0 0 6.6 20Z" fill="#6f979c" stroke="var(--bg)" stroke-width="1.4"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15h10a3.8 3.8 0 0 0 .7-7.54A5.5 5.5 0 0 0 7.1 6.2 4.42 4.42 0 0 0 7 15Z" fill="#6f979c"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3" stroke="#2b8b91" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
 
 <header>
 <svg class="scene" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="冬天傍晚的澎湖海邊：退潮後的石頭路彎彎地通往小島，右邊是柱狀玄武岩">
@@ -172,7 +186,7 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 
 <div class="top"><div class="in">
 <section class="next" id="next" aria-label="下一站"></section>
-<nav class="jump" aria-label="其他內容"><a href="#food">海鮮怎麼點</a><a href="#wind">風有多大</a><a href="#prep">出發前</a><a href="#stay">民宿</a><a href="#if">萬一</a></nav>
+<nav class="jump" aria-label="其他內容"><a href="#wind">三天天氣</a><a href="#food">海鮮怎麼點</a><a href="#prep">出發前</a><a href="#stay">民宿</a><a href="#if">萬一</a></nav>
 </div></div>
 
 <main>
@@ -209,20 +223,18 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 </div></section>
 
 <section class="band wind" id="wind"><div class="in">
-<h2>第二天最冷，風最大</h2>
-<p class="lead">12/25 傍晚起東北季風增強，12/26 最冷、風最大。三天都還在氣象署的黃燈範圍。只有 12/26 要過跨海大橋去西嶼：照正常版走，戶外待短一點；升到橙燈（平均 9 級或陣風 11 級以上），或下車就站不穩，就改走強風版。</p>
-<ul class="bars">
-<li><b>12/25</b><div class="tr"><i style="width:72.3%"></i><i style="width:55.5%"></i><u></u></div><span class="tx">上午 6 級，下午轉 7 級，陣風傍晚到 9 級。17–22°C，體感 12–19°C</span></li>
-<li><b>12/26</b><div class="tr"><i style="width:86%"></i><i style="width:65.1%"></i><u></u></div><span class="tx">平均 8 級，陣風 10 級，整天都強。16–18°C，體感 9–12°C</span></li>
-<li><b>12/27</b><div class="tr"><i style="width:77%"></i><i style="width:57%"></i><u></u></div><span class="tx">平均 7 級，陣風 9 級，清晨最強。15–17°C，體感 9–11°C</span></li>
-</ul>
-<p class="key">長條是行程時段內的最大值：實心是平均風，半透明是陣風，紅線是陣風橙燈 11 級。風力是 12/22 查的 Open-Meteo 模式預報，這次比氣象署的預報大一兩級，當作最壞情況看；溫度用氣象署的馬公預報。<a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10016">12/24 晚上再看一次澎湖預報</a>和<a href="https://www.cwa.gov.tw/V8/C/P/Warning/W25.html">強風特報</a>。</p>
+<h2>第二天風最大</h2>
+<p class="lead">12/25 中午前後約 20°C、陣風 8 級上下，所以西嶼、跨海大橋和唯一的戶外景點都排在這時候。傍晚起東北季風增強，12/26 整天陣風 9 到 10 級，全部排室內和坑道。三天都不太會下雨。</p>
+<ul class="bars" id="bars"></ul>
+<p class="key">長條是行程時段內最強的風：實心是平均風，半透明是陣風，紅線是陣風 11 級，到了就別過橋、別去海邊。這是海邊的強度；馬公市區有房子擋，平均風大約剩一半，陣風差不多。體感照市區算，海邊會再冷 4 到 6 度。</p>
+<p class="key">數字來自 Open-Meteo，手機有網路就自動更新。氣象署 12/24 清晨的預報也差不多：澎湖海面 12/25 白天陣風 8 到 9 級，晚上起 10 級，12/26 浪高 5 到 6 公尺；馬公 12/26 是 15–17°C、體感 8–11°C，降雨機率 20% 以下。</p>
+<div class="act"><a class="btn" href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1001601">氣象署馬公預報</a><a class="btn" href="https://www.cwa.gov.tw/V8/C/M/NSea.html">海面風浪</a><a class="btn" href="https://www.cwa.gov.tw/V8/C/P/Warning/W25.html">強風特報</a></div>
 </div></section>
 
 <section class="band" id="prep"><div class="in">
 <div class="two" style="margin-top:0">
 <div><h2>出發前先做這些</h2><p class="hint" style="margin-top:8px">車和民宿都訂好了，剩下這幾件。勾選只記在這支手機。</p><ul class="chk" id="todo" style="margin-top:14px"></ul></div>
-<div><h2>風大，帶這些</h2><p class="hint" style="margin-top:8px">12/25 傍晚起轉冷，12/26 體感只剩 9–12°C。外層擋風，裡面穿暖。</p><ul class="chk" id="pack" style="margin-top:14px"></ul></div>
+<div><h2>風大，帶這些</h2><p class="hint" style="margin-top:8px">12/25 白天約 20°C，傍晚起轉冷；12/26、12/27 體感只有 8–11°C。外層擋風，裡面穿暖。</p><ul class="chk" id="pack" style="margin-top:14px"></ul></div>
 </div>
 </div></section>
 
@@ -235,9 +247,9 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 <section class="band if" id="if"><div class="in">
 <h2>萬一</h2>
 <dl>
-<dt>航班延誤或取消</dt><dd>風大時班機可能延誤，出門前先看<a href="https://www.mkport.gov.tw/Flight/moreDeparture.aspx?1=1&MenuID=059C94DDF3E4E522">即時離站</a>。立榮訂位 <a href="tel:0225086999">02-2508-6999</a>，澎湖機場立榮櫃台 <a href="tel:069228986">06-922-8986</a>。</dd>
-<dt>跨海大橋風太大</dt><dd>12/26 直接切到強風版，留在馬公、白沙和湖西，魚好的生魚片就只能下次了。</dd>
-<dt>店家臨時公休</dt><dd>營業時間是 12/18 到 12/23 查的，冬天常臨時調整。吃飯前一天打電話最保險。</dd>
+<dt>航班延誤或取消</dt><dd>風大時班機可能延誤，出門前先看<a href="https://www.mkport.gov.tw/Flight/moreDeparture.aspx?1=1&MenuID=059C94DDF3E4E522">即時離站</a>。這三天吹北北東風，跟澎湖機場的跑道方向接近，側風不大，對起降比較有利。12/25 晚到一小時內，跳過海城、直接去魚好；晚更多就不去西嶼，留在馬公吃飯、逛免稅店。立榮訂位 <a href="tel:0225086999">02-2508-6999</a>，澎湖機場立榮櫃台 <a href="tel:069228986">06-922-8986</a>。</dd>
+<dt>跨海大橋風太大</dt><dd>過橋排在 12/25 上午十一點和下午兩點多，那時陣風約 8 級，開慢一點、雙手握好方向盤。到小門覺得站不穩就別下車，提早回馬公。</dd>
+<dt>店家臨時公休</dt><dd>營業時間是 12/18 到 12/24 查的，冬天常臨時調整。吃飯前一天打電話最保險。魚好沒有公開電話，也查不到公休日，撲空就在二崁吃豆花、喝咖啡，晚餐再吃海鮮。</dd>
 <dt>臨時要問人</dt><dd>機場 1 樓旅遊諮詢櫃台 <a href="tel:069228115">06-922-8115</a>，報案 110，救護和火警 119。</dd>
 </dl>
 </div></section>
@@ -245,14 +257,15 @@ time,.tabs b,.bars b{font-variant-numeric:tabular-nums}
 
 <footer class="band"><div class="in">
 <h2>查證來源</h2>
-<p class="lead">2026/12/18 查證，12/22 依民宿位置、想去的店和最新預報更新，12/23 加上酒吧。車程用開源地圖估算後加成，停留時間是建議值。</p>
+<p class="lead">2026/12/18 查證，12/22 依民宿位置、想去的店和最新預報更新，12/23 加上酒吧，12/24 依最新天氣把西嶼線和湖西線對調。車程用開源地圖估算後加成，停留時間是建議值。</p>
 <ul>
 <li><a href="https://www.mkport.gov.tw/flight/FixFlight.aspx?1=1&MenuID=4360A07F8CACF595">澎湖機場：固定航班</a></li>
 <li><a href="https://www.cwa.gov.tw/V8/C/P/Warning/W25.html">氣象署：陸上強風特報與燈號標準</a></li>
 <li><a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1001601">氣象署：馬公市鄉鎮預報</a></li>
-<li><a href="https://open-meteo.com/">Open-Meteo：風力與陣風預報</a></li>
+<li><a href="https://www.cwa.gov.tw/V8/C/M/NSea.html">氣象署：澎湖海面風浪預報</a></li>
+<li><a href="https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=46735">氣象署：馬公測站實測</a></li>
+<li><a href="https://open-meteo.com/">Open-Meteo：每小時氣溫、風力預報</a></li>
 <li><a href="https://like.penghu.gov.tw/">澎湖縣政府：秋冬免費交通與館舍</a></li>
-<li><a href="https://www.penghu-aquarium.com/information">澎湖水族館：開放時間與年度休館</a></li>
 <li><a href="https://www.profond.com.tw/en/pier3">澎坊：營業時間與免稅品提貨規定</a></li>
 <li><a href="https://smiletaiwan.cw.com.tw/article/6264">微笑台灣：澎湖魚市場與北辰市場</a></li>
 <li><a href="https://cava.tw/lifestyle/travel-food/256164">造咖：澎湖在地風格酒吧</a></li>
@@ -280,66 +293,57 @@ xsd:['鮮食堂海鮮蒸鍋','ChIJibnwNvNabDQR9kbvornvaEg'],fis:['澎湖魚市�
 ait:['愛婷蚵仔麵線','ChIJLwX7eZ1bbDQR-52gfmPsK9w'],tgy:['無名土魠魚羹','ChIJ0SSwAe9abDQRTz2GnwReXO8'],
 xia:['小門地質探索館','ChIJQ-d-hxtcbDQR74OD6CfamPw'],erk:['二崁聚落保存區','ChIJgWTbWNBbbDQR8CTWafLvjDg'],
 yh:['魚好 刺身專門店','ChIJQbLgnIpbbDQR5SK6tjMOTlE'],myr:['牧羊人咖啡館','ChIJhfSgAtFbbDQRcT6e-TBepEY'],
-ymc:['一抹春百年茶園天涯海角總店','ChIJMcxyhrNbbDQRJt4jDhCMAMM'],wm:['無名麵食館','ChIJ7-uz7e1abDQRvXexsgsloTk'],
-aqu:['澎湖水族館','ChIJQbzkRzNDbDQRmkwfH2cnQec'],hyu:['海苑 活造鍋物','ChIJbecuKkxbbDQRnly_myuhrno'],
-jlc:['及林春咖啡館','ChIJjWSpRwZFbDQReuBw_ykw0K0'],tcd:['天嚐遞酒餐酒館','ChIJgRS_Wv1RbDQRyruUcvRk8lQ','walking'],
-isl:['IsIand嶼','ChIJoSKhNORbbDQReFT-1bNveVw'],zho:['鐘記燒餅','ChIJmTMQQ_JabDQRU93LjpXAK6k'],
-tia:['澎湖天后宮','ChIJxyfssIxabDQR6fupCAwQmHg'],
+wm:['無名麵食館','ChIJ7-uz7e1abDQRvXexsgsloTk'],jlc:['及林春咖啡館','ChIJjWSpRwZFbDQReuBw_ykw0K0'],
+tcd:['天嚐遞酒餐酒館','ChIJgRS_Wv1RbDQRyruUcvRk8lQ','walking'],isl:['IsIand嶼','ChIJoSKhNORbbDQReFT-1bNveVw'],
+zho:['鐘記燒餅','ChIJmTMQQ_JabDQRU93LjpXAK6k'],tia:['澎湖天后宮','ChIJxyfssIxabDQR6fupCAwQmHg'],
+hyu:['海苑 活造鍋物','ChIJbecuKkxbbDQRnly_myuhrno'],
 zhe:['珍海味活海鮮','ChIJk-siYO1abDQR6VyHUewJaEc'],fuy:['富園小吃','ChIJ7e99m_JabDQRg9fSnONbcuY'],
 lao:['老饕家xo醬平價海鮮','ChIJ8R06XhxbbDQRCv0MMK8lDsc'],s68:['668海鮮餐廳','ChIJhaeIFPJabDQRaJq91AYu2a0'],
 kaq:['卡青海鮮料理','ChIJkwdYS-RabDQRDICAvQcfuz8']};
 
 const ARR='https://www.mkport.gov.tw/Flight/moreArrival.aspx?1=1&MenuID=5F8C5942FDC5D1C4';
 const DEP='https://www.mkport.gov.tw/Flight/moreDeparture.aspx?1=1&MenuID=059C94DDF3E4E522';
+const BAR='https://lin.ee/6BQ6iet';
+const JLC='https://liff.line.me/1645278921-kWRPP32q/?accountId=gillyprimavera';
 
 // 每一站：t 開始、e 結束、n 名稱、k 類型、d 說明、h 營業時間、p 電話、m 地點、x 其他連結、g 到下一站
-const BAR='https://lin.ee/6BQ6iet';
 const bk=[['客滿看備案','#backup']];
 const home={n:'回民宿暖一下',k:'住',m:'home'};
-const town={k:'避風',n:'天后宮、中央老街',m:'tia'};
-const fish={t:'06:30',e:'07:10',n:'澎湖魚市場',k:'市場',d:'從民宿開車約 15 分鐘。04:00 開市，拍賣在天亮前最熱鬧，想看拍賣要 05:30 前到；這時間零售攤還在，越晚魚越少。冬天的主角是土魠，挑一尾魚或一盤貝類，帶去北辰市場請人煮。風太大時漁船少出海，魚貨會少一些。路邊紅線不能停，大門兩側有停車場。',h:'04:00–10:00',p:'06-926-2131',m:'fis',g:'車程幾分鐘'};
-const bf={t:'07:15',e:'08:30',n:'北辰市場、愛婷代煮早餐',k:'吃',d:'把剛買的魚貝拿到市場 1 樓的愛婷蚵仔麵線，請老闆娘代煮，煮湯還是清蒸、多少錢先問好。沒買也能直接點麵線，或走去大勇街吃無名土魠魚羹，05:00 就開。',h:'06:00–13:00（愛婷）',p:'0937-604-033',m:'ait',x:[['無名土魠魚羹','tgy']],g:'開車約 40 分鐘'};
-const day1=[
+// 每一天：o 行程時段（算當天高低溫和最大陣風）、c 天氣表列出的鐘點
+const D=[
+{d:'2026-12-25',a:'12/25',w:'五',r:'西嶼線',h:'風變大前，先去西嶼',sun:'日落 17:22',o:[9,19],c:[9,11,13,15,17,19],
+hint:'早上約 20°C，風也比較小，中午前後把西嶼走完；下午三點後風變大，就回馬公逛免稅店。厚外套先放車上，傍晚就用得到。',
+s:[
 {t:'08:20',e:'09:05',n:'立榮 8635，臺中飛澎湖',k:'飛機',d:'起飛前一小時到臺中機場。',m:'tai',x:[['即時到站',ARR]]},
 {t:'09:05',e:'09:45',n:'領行李、取車',k:'機場',d:'照租車公司約好的地點取車，開走前先繞車身拍一圈照片。風大，開車比騎車穩，也比較不冷。',g:'開車約 15 分鐘'},
-{t:'10:00',e:'10:50',n:'海城 上湯鮮魚粥',k:'吃',d:'開門就到，第一餐先用熱魚粥暖身。店裡只有約 6 桌，晚一點就要排。',h:'10:00–14:00、16:30–21:00',p:'06-926-0935',m:'hai',g:'開車約 5 分鐘'},
-{t:'11:00',e:'12:40',n:'澎湖生活博物館',k:'室內',d:'看漁村怎麼跟東北季風過日子，接下來兩天會更有感覺。秋冬方案免費入館。',h:'09:00–17:00，週三休',p:'06-921-0405',m:'mus',g:'開車約 15 分鐘'},
-{t:'12:55',e:'13:45',n:'湖西小館',k:'吃',d:'午餐點龍膽石斑魚麵線、蚵仔湯。走 200 公尺有旭西餅舖，炸棗常常早上就賣完，有剩就買。',h:'五六日 10:00–14:00、17:00–20:00',p:'06-992-3729',m:'hux',x:[['旭西餅舖','xux']],g:'開車約 10 分鐘'},
-{t:'14:00',e:'15:15',n:'龍門閉鎖陣地',k:'坑道',d:'參觀路線在坑道裡，是這條線最避風的一站。秋冬免費。',h:'09:00–12:00、13:00–17:00',p:'0905-676-113',m:'lon',g:'開車約 25 分鐘'},
-{t:'15:40',e:'17:15',n:'澎坊免稅店（三號港）',k:'買',d:'澎湖最大的免稅店，外面風大就在室內慢慢逛。不是每樣都免稅，很多櫃位是一般商品，菸酒最多人買。買免稅品要帶身分證、報回程班機立榮 8638，東西不會當場給你，12/27 到機場領。停車要收費，消費可以折抵。',h:'11:00–21:00',p:'0800-889-909',m:'pf',g:'車程幾分鐘'},
+{t:'10:00',e:'10:40',n:'海城 上湯鮮魚粥',k:'吃',d:'開門就到，第一餐先用熱魚粥暖身。店裡只有約 6 桌，晚一點就要排。班機晚到就跳過這站，11:30 前到魚好比較重要。',h:'10:00–14:00、16:30–21:00',p:'06-926-0935',m:'hai',g:'過跨海大橋，開車約 45 分鐘'},
+{t:'11:25',e:'12:20',n:'魚好 刺身專門店',k:'吃',d:'在二崁聚落裡，11:30 開門，第一批最好挑。只賣澎湖手釣和定置網的當季魚，一盤就有七、八種，從顏色淺的吃起，冬天有機會吃到土魠。切好的放冷藏櫃自己拿，拿完就沒了。明天浪大，出海的船會變少，所以今天先來吃。',h:'11:30 起，賣完為止',m:'yh',g:'走路 2 分鐘'},
+{t:'12:20',e:'13:05',n:'二崁聚落',k:'避風',d:'咾咕石牆圍出來的巷子，很好散步。魚好隔壁的二馬豆花，一碗 50 元；想坐一下，旁邊有三合院老屋改的牧羊人咖啡館。',m:'erk',x:[['牧羊人咖啡館','myr']],g:'開車約 11 分鐘'},
+{t:'13:20',e:'14:05',n:'小門地質探索館、鯨魚洞',k:'戶外',d:'三天裡唯一的戶外景點。館內十幾分鐘就看完；鯨魚洞步道在崖邊，站不穩就只看館內。14:05 出發，趁風再變大前過橋。',h:'08:30–12:00、13:00–16:30，週二休',p:'06-998-2988',m:'xia',g:'過跨海大橋，開車約 45 分鐘'},
+{t:'14:50',e:'17:15',n:'澎坊免稅店（三號港）',k:'買',d:'澎湖最大的免稅店，外面風大就在室內慢慢逛。不是每樣都免稅，很多櫃位是一般商品，菸酒最多人買。買免稅品要帶身分證、報回程班機立榮 8638，東西不會當場給你，12/27 到機場領。停車要收費，消費可以折抵。',h:'11:00–21:00',p:'0800-889-909',m:'pf',g:'車程幾分鐘'},
 {t:'17:30',e:'18:45',n:'鮮食堂海鮮蒸鍋',k:'吃',d:'17:30 一開門就進去，不用等位。海鮮放在蒸鍋裡一層層蒸，最後用蒸出來的湯汁煮粥或麵線。海鮮蒸鍋 750 元起，想吃肉可以點海陸雙響鍋。連假人多，還是先打電話問能不能訂位。',h:'17:30–23:00',p:'06-926-7843',m:'xsd',x:bk,g:'開車約 15 分鐘'},
-{...home,t:'19:00',e:'19:30',n:'民宿報到、早點休息',d:'明天 06:15 出門去魚市場，鬧鐘先設好。'}];
-const D=[
-{d:'2026-12-25',a:'12/25',w:'五',r:'湖西線',h:'湖西線，坑道和免稅店',wx:'17–22°C，體感 12–19°C，傍晚起轉冷。上午 6 級風，下午 7 級，陣風傍晚到 9 級。日落 17:22',v:['正常版'],
-hint:['今天都在室內和坑道，風再大也照走。免稅店提早逛，晚餐 17:30 一開門就吃，早點回民宿。'],
-s:[day1]},
-{d:'2026-12-26',a:'12/26',w:'六',r:'西嶼線',h:'魚市場早餐，二崁慢慢待',wx:'16–18°C，體感 9–12°C，三天裡最冷。平均風 8 級，陣風 10 級，整天都強。日落 17:22',v:['正常版','強風版'],
-hint:['06:15 出門去魚市場，下午就窩在咖啡館發呆。今天最冷，天黑前過跨海大橋回來。晚上走路去附近的酒吧喝一杯。','不過跨海大橋，留在馬公、白沙和湖西。魚好的生魚片就吃不到了，晚上的酒吧看風再決定。'],
-s:[[
-fish,bf,
-{t:'09:10',e:'10:00',n:'小門地質探索館、鯨魚洞',k:'戶外',d:'館內十幾分鐘就看完。鯨魚洞步道在崖邊，今天風最強，站不穩就只看館內。',h:'08:30–12:00、13:00–16:30，週二休',p:'06-998-2988',m:'xia',g:'開車約 11 分鐘'},
-{t:'10:15',e:'11:30',n:'二崁聚落',k:'避風',d:'咾咕石牆圍出來的巷子，很好散步。11:30 前走到魚好門口，第一批最好挑。',m:'erk',g:'走路 2 分鐘'},
-{t:'11:30',e:'12:30',n:'魚好 刺身專門店',k:'吃',d:'老屋裡吃生魚片，只賣澎湖手釣和定置網的當季魚，一盤就有七、八種，從顏色淺的吃起，冬天有機會吃到土魠。切好的放冷藏櫃自己拿，拿完就沒了。吃完去隔壁二馬豆花，一碗 50 元。',h:'11:30 起，賣完為止',m:'yh',g:'走路 3 分鐘'},
-{t:'12:40',e:'15:20',n:'牧羊人咖啡館',k:'下午茶',d:'三合院老屋改的咖啡館，玄武岩牆和木樑都留著，冬天坐室內。點杯拿鐵配檸檬塔或提拉米蘇，坐著發呆就好；風小的話可以上屋頂看看。有低消，一人點一杯。想看海，可以改去赤馬的一抹春茶屋，開車 10 分鐘，週六 14:00 開。',h:'10:00–18:00',p:'06-998-3565',m:'myr',x:[['一抹春茶屋','ymc']],g:'開車約 50 分鐘'},
-{...home,t:'16:10',e:'17:15',d:'先休息，晚餐早點吃。',g:'開車約 15 分鐘'},
+{...home,t:'19:00',e:'19:30',n:'民宿報到、早點休息',d:'明天 06:15 出門去魚市場，鬧鐘先設好，厚外套和毛帽先拿出來。'}]},
+{d:'2026-12-26',a:'12/26',w:'六',r:'湖西線',h:'風最大這天，都待室內',sun:'日出 06:41，日落 17:22',o:[6,22],c:[6,9,12,15,18,21],
+hint:'三天裡風最大，體感只有 10°C 上下，所以整天都排室內和坑道，每段開車不超過 20 分鐘。06:15 出門去魚市場，下午在咖啡館發呆，晚上走路去附近的酒吧喝一杯。',
+s:[
+{t:'06:30',e:'07:10',n:'澎湖魚市場',k:'市場',d:'從民宿開車約 15 分鐘。04:00 開市，拍賣在天亮前最熱鬧，想看拍賣要 05:30 前到；這時間零售攤還在，越晚魚越少。冬天的主角是土魠，挑一尾魚或一盤貝類，帶去北辰市場請人煮。前一晚起浪高 5 公尺上下，出海的船會變少，攤子不多就直接去北辰市場。路邊紅線不能停，大門兩側有停車場。',h:'04:00–10:00',p:'06-926-2131',m:'fis',g:'車程幾分鐘'},
+{t:'07:15',e:'08:50',n:'北辰市場、愛婷代煮早餐',k:'吃',d:'把剛買的魚貝拿到市場 1 樓的愛婷蚵仔麵線，請老闆娘代煮，煮湯還是清蒸、多少錢先問好。沒買也能直接點麵線，或走去大勇街吃無名土魠魚羹，05:00 就開。',h:'06:00–13:00（愛婷）',p:'0937-604-033',m:'ait',x:[['無名土魠魚羹','tgy']],g:'車程幾分鐘'},
+{t:'09:00',e:'10:30',n:'澎湖生活博物館',k:'室內',d:'外面風大的時候，進來看漁村怎麼跟東北季風過日子。秋冬方案免費入館。',h:'09:00–17:00，週三休',p:'06-921-0405',m:'mus',g:'開車約 20 分鐘'},
+{t:'10:50',e:'11:50',n:'龍門閉鎖陣地',k:'坑道',d:'參觀路線在坑道裡，是三天裡最避風的一站。秋冬免費。12:00 到 13:00 休息，11:50 前要出來。',h:'09:00–12:00、13:00–17:00',p:'0905-676-113',m:'lon',g:'開車約 10 分鐘'},
+{t:'12:00',e:'13:00',n:'湖西小館',k:'吃',d:'午餐點龍膽石斑魚麵線、蚵仔湯。走 200 公尺有旭西餅舖，炸棗常常早上就賣完，有剩就買。',h:'五六日 10:00–14:00、17:00–20:00',p:'06-992-3729',m:'hux',x:[['旭西餅舖','xux']],g:'開車約 10 分鐘'},
+{t:'13:10',e:'15:40',n:'及林春咖啡館',k:'下午茶',d:'林投公園防風林裡的咖啡館，走出去就是沙灘。坐室內喝咖啡、吃甜點、翻翻書，發呆就好，戶外座位今天別坐。連假人多，先用 LINE 預約。',h:'10:00–18:30',p:'06-992-3639',m:'jlc',x:[['LINE 預約',JLC]],g:'開車約 15 分鐘'},
+{...home,t:'15:55',e:'17:15',d:'先休息，晚餐早點吃。',g:'開車約 15 分鐘'},
 {t:'17:30',e:'18:40',n:'無名麵食館',k:'吃',d:'在地網友推薦的麵店，滷味和小菜最多人點，配乾麵或麻醬麵；天冷就點牛肉麵、排骨麵。老闆偶爾臨時沒開，出門前先打電話。',h:'15:30–21:00',p:'06-927-0756',m:'wm',x:bk,g:'開車約 15 分鐘'},
 {...home,t:'19:00',e:'19:50',n:'回民宿放車',d:'車停民宿，休息一下，等等走路去喝一杯。',g:'走路 5–10 分鐘'},
-{t:'20:00',e:'22:30',n:'天嚐遞酒餐酒館',k:'酒吧',d:'就在鎖港，走路來回，喝了不用開車。精釀啤酒、調酒都有，還能唱歌；下酒菜點炸物拼盤或金沙小卷飯。店不大，先加 LINE 訂位，順便問 12/26 有沒有開。沒開、客滿或想去人更多的，改去市區的 Island嶼（20:00–02:00，06-921-0701），搭計程車去，單趟約 15 分鐘。',h:'19:30–01:00',p:'06-995-2932',m:'tcd',x:[['LINE 訂位',BAR],['Island嶼','isl']]}],
-[
-fish,{...bf,g:'開車約 25 分鐘'},
-{t:'09:10',e:'11:15',n:'澎湖水族館',k:'室內',d:'12 月年度館休只到 24 日，25 日起重新開放。全票 300 元。',h:'09:00–17:00，週二休',p:'06-993-3006',m:'aqu',g:'開車約 25 分鐘'},
-{t:'11:40',e:'13:30',n:'海苑活造鍋物',k:'吃',d:'活海鮮火鍋，強風天的午餐就是它。',h:'11:30–14:00、17:00–23:00',p:'06-926-0202',m:'hyu',g:'開車約 20 分鐘'},
-{t:'13:50',e:'15:55',n:'及林春咖啡館',k:'下午茶',d:'林投公園防風林裡的咖啡館，窗外就是沙灘。風大就坐室內看海，戶外座位今天別坐。連假人多，可以先用 LINE 預約。',h:'10:00–18:30',p:'06-992-3639',m:'jlc',g:'開車約 15 分鐘'}]]},
-{d:'2026-12-27',a:'12/27',w:'日',r:'回程',h:'吃完燒餅再回家',wx:'15–17°C，體感 9–11°C。平均風 7 級，陣風 9 級，清晨最強',v:['正常版'],
-hint:['睡飽一點，07:45 退房。吃完早餐買伴手禮，10:20 還車。'],
-s:[[
+{t:'20:00',e:'22:30',n:'天嚐遞酒餐酒館',k:'酒吧',d:'就在鎖港，走路來回，喝了不用開車；路上很冷，外套帽子穿好。精釀啤酒、調酒都有，還能唱歌；下酒菜點炸物拼盤或金沙小卷飯。店不大，先加 LINE 訂位，順便問 12/26 有沒有開。沒開、客滿或想去人更多的，改去市區的 Island嶼（20:00–02:00，06-921-0701），搭計程車去，單趟約 15 分鐘。',h:'19:30–01:00',p:'06-995-2932',m:'tcd',x:[['LINE 訂位',BAR],['Island嶼','isl']]}]},
+{d:'2026-12-27',a:'12/27',w:'日',r:'回程',h:'吃完燒餅再回家',sun:'日出 06:41',o:[7,12],c:[7,8,9,10,11,12],
+hint:'會出太陽，但早上是三天裡最冷的，外套穿好。07:45 退房，吃完早餐買伴手禮，10:20 還車。',
+s:[
 {t:'08:00',e:'08:40',n:'鐘記燒餅、北新橋牛雜湯',k:'吃',d:'從民宿開車約 15 分鐘。燒餅夾珠螺蔥蛋或干貝蔥蛋，斜對面的牛雜湯只能外帶。',h:'燒餅 06:00–10:00、牛雜湯 05:40–11:30',p:'06-926-0700',m:'zho',g:'車程幾分鐘'},
-{...town,t:'08:50',e:'10:05',d:'離開前買伴手禮。紫菜、干貝醬、小魚乾最好帶；想帶生鮮回家，北辰市場開車幾分鐘。',g:'開車約 15 分鐘'},
+{t:'08:50',e:'10:05',n:'天后宮、中央老街',k:'避風',d:'離開前買伴手禮。紫菜、干貝醬、小魚乾最好帶；想帶生鮮回家，北辰市場開車幾分鐘。',m:'tia',g:'開車約 15 分鐘'},
 {t:'10:20',e:'10:45',n:'加油、還車',k:'機場',d:'進機場前先加滿，照租車公司約好的地點還車。',m:'air'},
 {t:'10:45',e:'11:55',n:'報到、託運、領免稅品',k:'機場',d:'收假人多，留一小時。在澎坊買了免稅品，過安檢後到登機口旁的提貨櫃台領，本人帶身分證和提貨單，最晚起飛前 20 分鐘到。帶生鮮要用密封袋加保麗龍箱，冰塊不能漏水，能不能託運先問立榮櫃台。',p:'06-922-8986'},
-{t:'11:55',e:'12:35',n:'立榮 8638，澎湖飛臺中',k:'飛機',d:'風大時班機可能延誤，出門前先看即時離站。',x:[['即時離站',DEP]]}]]}];
-// 強風版共用正常版的傍晚、晚餐和酒吧
-D[1].s[1].push(...D[1].s[0].slice(6));
+{t:'11:55',e:'12:35',n:'立榮 8638，澎湖飛臺中',k:'飛機',d:'風大時班機可能延誤，出門前先看即時離站。',x:[['即時離站',DEP]]}]}];
 
 const SHOPS=[
 ['珍海味活海鮮','先看魚缸，問今天有什麼在地魚','11:00–14:30、17:00–22:00','06-926-1012','zhe'],
@@ -351,16 +355,43 @@ const SHOPS=[
 const TODO=[
 ['x1','鮮食堂，12/25（五）17:30，問能不能訂位','06-926-7843'],
 ['x2','天嚐遞酒，12/26（六）20:00，用 LINE 問有沒有開、能不能訂位',,BAR,'加 LINE'],
-['bnb','跟民宿說好 12/25 約 19:00 到、12/27 07:45 退房',,'#stay','看地址'],
-['wx','12/24 晚上看強風特報，決定 12/26 走哪一版',,'#wind','看判斷方式']];
+['jlc','及林春咖啡館，12/26（六）13:10，用 LINE 預約室內座位',,JLC,'加 LINE'],
+['bnb','跟民宿說好 12/25 約 19:00 到、12/27 07:45 退房',,'#stay','看地址']];
 const PACK=[
 ['p1','防風外套，帽子要能束緊'],['p2','裡面洋蔥式穿法：發熱衣加毛衣或薄羽絨，進室內好脫'],['p3','毛帽、圍脖、手套'],
-['p4','防滑、不怕濕的鞋，多一雙襪子'],['p5','雨衣。雨傘會被吹翻'],['p6','太陽眼鏡、護唇膏，擋風沙'],
+['p4','防滑、不怕濕的鞋，多一雙襪子'],['p5','薄雨衣，以防飄雨。雨傘會被吹翻'],['p6','太陽眼鏡、護唇膏，擋風沙'],
 ['p7','保溫瓶、行動電源'],['p8','身分證（免稅店要用）、駕照、悠遊卡']];
 
-let st={v:[0,0,0],c:{}};
-try{const o=JSON.parse(localStorage.getItem('penghu-trip'));if(o)st={v:[0,1,2].map(i=>o.v?.[i]?1:0),c:o.c||{}}}catch{}
-st.v=st.v.map((v,i)=>v<D[i].s.length?v:0);
+// 天氣：六個陣列依序對應 WXV，12/25 00:00 起每小時一格。下面這份是出發前存的，有網路就換成最新的
+const WXV=['temperature_2m','relative_humidity_2m','wind_speed_10m','wind_gusts_10m','precipitation_probability','weather_code'];
+const WXU='https://api.open-meteo.com/v1/forecast?latitude=23.565&longitude=119.58&wind_speed_unit=ms&timezone=Asia%2FTaipei&start_date=2026-12-25&end_date=2026-12-27&hourly='+WXV;
+let wx={at:Date.parse('2026-12-24T08:37:05+08:00'),d:[[20.9,20.9,21.1,21.0,21.0,20.5,20.5,20.6,20.7,20.8,20.8,20.7,20.5,20.2,19.9,19.5,19.1,18.9,19.1,18.8,18.6,18.3,18.2,17.9,18.3,18.2,17.9,17.6,17.0,16.6,16.6,16.6,16.3,16.0,15.8,15.6,15.3,15.2,15.1,15.1,15.0,15.2,15.3,15.3,15.3,15.1,15.1,15.1,14.8,14.6,14.5,14.3,14.2,13.9,14.0,13.9,13.9,13.9,14.0,14.0,14.1,14.2,14.5,14.8,14.7,14.9,15.1,15.2,15.6,15.7,15.9,16.0],
+[89,89,88,88,87,90,90,89,88,85,86,85,84,84,84,83,82,83,81,80,79,76,77,75,71,74,75,76,76,75,74,73,76,77,77,78,80,79,78,77,76,76,75,75,75,72,70,68,71,72,73,74,74,74,73,74,73,74,73,75,75,72,71,70,74,73,73,75,73,73,72,71],
+[10.42,10.21,10.06,9.87,9.93,10.37,10.8,11.47,11.46,12.36,12.68,13.25,13.43,14.99,15.61,16.04,16.46,16.68,17.26,17.96,17.91,18.19,18.1,18.17,18.05,18.65,19.19,19.5,19.95,20.15,19.55,19.01,19.43,19.7,19.92,19.77,19.14,18.77,18.68,18.65,18.67,18.3,17.98,18.38,18.79,18.84,18.87,19.17,19.36,19.35,19.19,18.81,18.51,18.41,18.06,17.47,17.02,16.74,16.12,15.69,15.32,14.83,14.34,13.73,13.79,13.87,13.13,13.15,12.55,12.26,11.99,11.7],
+[13.8,13.5,13.2,13.0,12.8,13.5,14.0,14.8,15.0,15.8,16.4,17.1,17.6,19.4,20.2,20.9,21.4,21.8,22.4,23.4,23.4,23.7,23.7,23.6,23.8,24.3,24.8,25.4,26.0,26.4,26.4,25.5,25.3,25.7,26.1,26.1,25.9,25.0,24.6,24.5,24.5,24.4,23.9,23.9,24.4,24.5,24.6,24.9,25.3,25.3,25.2,25.0,24.5,24.2,24.0,23.5,22.8,22.2,21.9,21.0,20.5,20.0,19.3,18.7,18.0,18.2,18.1,17.3,17.2,16.9,16.6,16.4],
+[0,0,0,0,1,2,3,5,6,5,3,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+[3,3,3,3,51,51,3,3,3,3,3,3,51,3,3,3,3,1,3,2,3,3,2,1,1,1,1,3,1,2,1,2,1,3,3,3,3,3,3,3,3,3,2,2,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,1,3,2,3,3,2,2,2,1,2,2,3,3]]};
+try{const o=JSON.parse(localStorage.getItem('penghu-wx'));if(o&&o.at>wx.at)wx=o}catch{}
+
+const R=Math.round;
+const lv=v=>[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7].filter(x=>v>=x).length;
+// f 是體感，用氣象署的公式；k 是風的折扣：海邊 1，有房子擋的地方 0.55（跟馬公測站的實測比對過）
+const at=(i,h)=>{const[T,H,V,G,P,C]=wx.d.map(a=>a[i*24+h]);return{h,T,V,G,P,C,f:k=>1.04*T+.01221*H*Math.exp(17.27*T/(237.7+T))-.65*k*V-2.7}};
+const sky=(c,dark)=>c<2?[dark?'moon':'sun','晴']:c<3?[dark?'cloud':'part','多雲']:c<4?['cloud','陰']:c<50?['cloud','霧']:c<60?['rain','毛雨']:c<90?['rain','雨']:['rain','雷雨'];
+const when=h=>h<9?'清晨':h<12?'上午':h<14?'中午':h<17?'下午':h<19?'傍晚':'晚上';
+const hour=t=>{const[h,m]=t.split(':');return Math.min(23,R(+h+m/60))};
+function sum(i){
+ const W=[];for(let h=D[i].o[0];h<=D[i].o[1];h++)W.push(at(i,h));
+ const range=f=>{const v=W.map(f),a=R(Math.min(...v)),b=R(Math.max(...v));return a===b?a:a+'–'+b};
+ return{g:W.reduce((m,w)=>w.G>m.G?w:m),V:Math.max(...W.map(w=>w.V)),P:Math.max(...W.map(w=>w.P)),t:`${range(w=>w.T)}°C，體感 ${range(w=>w.f(.55))}°C`};
+}
+function line(i,s){
+ const fly=s.k==='飛機',w=at(i,hour(fly&&s.m?s.e:s.t));
+ return`${fly?s.m?'落地時澎湖 ':'起飛時 ':''}${R(w.T)}°C，體感 ${R(w.f(s.k==='戶外'?1:.55))}°C，陣風 ${lv(w.G)} 級${w.P<30?'':`，降雨機率 ${w.P}%`}`.replace(/ /g,'\xa0');
+}
+
+let st={c:{}};
+try{const o=JSON.parse(localStorage.getItem('penghu-trip'));if(o)st={c:o.c||{}}}catch{}
 const save=()=>{try{localStorage.setItem('penghu-trip',JSON.stringify(st))}catch{}};
 
 const url=m=>M[m]?dir(...M[m]):m;
@@ -371,7 +402,7 @@ const ext=x=>(x||[]).map(([n,u])=>`<a class="btn" href="${esc(url(u))}">${n}</a>
 const txt=d=>d.replace(/\d{2,4}-\d{3}-\d{3,4}/g,n=>`<a class="nb" href="tel:${n.replace(/-/g,'')}">${n}</a>`);
 const acts=s=>{const h=go(s.m)+tel(s.p)+ext(s.x);return h?`<div class="act">${h}</div>`:''};
 const ts=(d,t)=>Date.parse(d+'T'+t+':00+08:00');
-const all=()=>D.flatMap((x,i)=>x.s[st.v[i]].map((s,j)=>({...s,i,j,A:ts(x.d,s.t),B:ts(x.d,s.e)})));
+const all=()=>D.flatMap((x,i)=>x.s.map((s,j)=>({...s,i,j,A:ts(x.d,s.t),B:ts(x.d,s.e)})));
 const left=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return d?`${d} 天 ${h} 小時`:h?`${h} 小時${n?` ${n} 分`:''}`:`${n} 分鐘`};
 const where=()=>{const n=Date.now(),a=all();return{n,c:a.find(s=>s.A<=n&&n<s.B),x:a.find(s=>s.A>n)}};
 
@@ -386,7 +417,7 @@ function next(){
  if(!s)h='<p class="lab">行程結束</p><div class="row"><b>平安到家，下次夏天再來吃海膽</b></div>';
  else{
   h=(x&&c?`<p class="now">現在：${c.n}，到 ${c.e}</p>`:'')+
-  `<p class="lab">${x?`下一站，還有 ${left(s.A-n)}`:'現在'}</p><div class="row"><time>${s.t}</time><b>${s.n}</b></div><p>${D[s.i].a}（${D[s.i].w}）${txt(s.d)}</p>${acts(s)}`;
+  `<p class="lab">${x?`下一站，還有 ${left(s.A-n)}`:'現在'}</p><div class="row"><time>${s.t}</time><b>${s.n}</b></div><p class="w">${line(s.i,s)}</p><p>${D[s.i].a}（${D[s.i].w}）${txt(s.d)}</p>${acts(s)}`;
   if(n<ts('2026-12-25','08:20')&&todo)h+=`<p class="todo"><a href="#prep">出發前還有 ${todo} 件事沒勾</a></p>`;
  }
  if(h!==lastNext)$('next').innerHTML=lastNext=h;
@@ -395,37 +426,60 @@ function next(){
 function mark(c,x){
  const n=Date.now();
  document.querySelectorAll('#stops li').forEach((li,j)=>{
-  const s=D[cur].s[st.v[cur]][j],C=c&&c.i===cur&&c.j===j,X=x&&x.i===cur&&x.j===j;
+  const s=D[cur].s[j],C=c&&c.i===cur&&c.j===j,X=x&&x.i===cur&&x.j===j;
   li.className=C?'cur':X?'nxt':ts(D[cur].d,s.e)<=n?'past':'';
   li.querySelector('.st').textContent=C?'現在':X?'下一站':'';
  });
 }
 const cls={吃:'eat',戶外:'out'};
 function draw(){
- const x=D[cur],v=st.v[cur];
+ const x=D[cur];
  $('tabs').innerHTML=D.map((d,i)=>`<a href="#day${i+1}"${i===cur?' aria-current="true"':''}><b>${d.a}</b>${d.w}，${d.r}</a>`).join('');
- $('day').innerHTML=`<h2>${x.h}</h2><p class="wx">${x.wx}</p>
-${x.v.length>1?`<div class="ver" role="group" aria-label="選擇版本">${x.v.map((n,i)=>`<button type="button" id="ver${i}" data-v="${i}" aria-pressed="${i===v}">${n}</button>`).join('')}</div>`:''}
-<p class="hint">${x.hint[v]}</p>
-<ol class="stops" id="stops">${x.s[v].map(s=>`<li><time>${s.t}</time><div class="body"><p class="st"></p><h3>${s.n}<span class="tag ${cls[s.k]||''}">${s.k}</span></h3><p>${txt(s.d)}</p>${s.h?`<p class="hr">${s.k==='吃'?'營業':'開放'} ${s.h}</p>`:''}${acts(s)}${s.g?`<p class="drive">${s.g}到下一站</p>`:''}</div></li>`).join('')}</ol>`;
+ $('day').innerHTML=`<h2>${x.h}</h2><p class="hint">${x.hint}</p><div id="wx"></div>
+<ol class="stops" id="stops">${x.s.map(s=>`<li><time>${s.t}</time><div class="body"><p class="st"></p><h3>${s.n}<span class="tag ${cls[s.k]||''}">${s.k}</span></h3><p class="w"></p><p>${txt(s.d)}</p>${s.h?`<p class="hr">${/吃|茶|買|酒/.test(s.k)?'營業':'開放'} ${s.h}</p>`:''}${acts(s)}${s.g?`<p class="drive">${s.g}到下一站</p>`:''}</div></li>`).join('')}</ol>`;
+ paint();
+}
+// 天氣的部分單獨重畫，更新預報時頁面不會跳動
+function paint(){
+ const x=D[cur],s=sum(cur),G=lv(s.g.G),W=x.c.map(h=>at(cur,h));
+ const row=(n,f)=>`<tr><th scope="row">${n}</th>${W.map(w=>f(w)).join('')}</tr>`;
+ $('wx').innerHTML=`<p class="sum">${s.t}，${s.P<30?'不太會下雨':s.P<60?'可能飄雨':'會下雨'}<br>${when(s.g.h)}陣風最大，${G} 級。${x.sun}</p>${G>10?'<p class="st">最新預報陣風到 11 級：先別過橋、別去海邊，開車放慢。</p>':''}
+<table class="hours" aria-label="${x.a} 每幾小時的天氣"><thead><tr><td></td>${W.map(w=>`<th scope="col">${w.h} 時</th>`).join('')}</tr></thead><tbody>${
+ row('天氣',w=>{const[i,n]=sky(w.C,w.h<7||w.h>17);return`<td><svg class="ic" aria-hidden="true"><use href="#i-${i}"/></svg>${n}</td>`})+
+ row('氣溫',w=>`<td class="t">${R(w.T)}°</td>`)+row('體感',w=>`<td>${R(w.f(.55))}°</td>`)+
+ row('陣風',w=>`<td class="g g${Math.min(11,Math.max(7,lv(w.G)))}">${lv(w.G)} 級</td>`)+
+ (s.P<30?'':row('降雨',w=>`<td>${w.P}%</td>`))}</tbody></table>
+<p class="hr">${new Date(wx.at+288e5).toISOString().slice(5,16).replace(/^0?(\d+)-0?(\d+)T/,'$1/$2 ')} 的預報，手機有網路就自動更新</p>`;
+ document.querySelectorAll('#stops .w').forEach((p,j)=>p.textContent=line(cur,x.s[j]));
+ $('bars').innerHTML=D.map((d,i)=>{const s=sum(i),w=v=>Math.min(100,v/.3).toFixed(1);return`<li><b>${d.a}</b><div class="tr"><i style="width:${w(s.g.G)}%"></i><i style="width:${w(s.V)}%"></i><u></u></div><span class="tx">平均風 ${lv(s.V)} 級，陣風 ${lv(s.g.G)} 級<br>${s.t}</span></li>`}).join('');
  next();
 }
+let asked=0;
+function getWx(){
+ const n=Date.now();
+ if(document.hidden||n-asked<18e5||n>ts('2026-12-28','00:00'))return;
+ asked=n;
+ fetch(WXU).then(r=>r.json()).then(o=>{
+  const d=WXV.map(k=>o.hourly[k]);
+  if(!d.every(a=>a.length===72&&a.every(Number.isFinite)))throw 0;
+  wx={at:Date.now(),d};
+  try{localStorage.setItem('penghu-wx',JSON.stringify(wx))}catch{}
+  paint();
+ }).catch(()=>{asked=n-168e4}); // 沒抓到，兩分鐘後再試
+}
+
 const tick=(t,u)=>`<li><label for="c-${t[0]}"><input type="checkbox" id="c-${t[0]}" data-c="${t[0]}"${st.c[t[0]]?' checked':''}><span>${t[1]}</span></label>${u}</li>`;
-$('todo').innerHTML=TODO.map(t=>tick(t,t[2]?tel(t[2]):`<a class="btn" href="${t[3]}">${t[4]}</a>`)).join('');
+$('todo').innerHTML=TODO.map(t=>tick(t,t[2]?tel(t[2]):`<a class="btn" href="${esc(t[3])}">${t[4]}</a>`)).join('');
 $('pack').innerHTML=PACK.map(t=>tick(t,'')).join('');
 $('shops').innerHTML=SHOPS.map(s=>`<li><h4>${s[0]}</h4><p>${s[1]}。${s[2]}</p><div class="act">${go(s[4])}${tel(s[3])}</div></li>`).join('');
 $('homego').href=url('home');
 
-addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.v!==undefined){st.v[cur]=+b.dataset.v;save();draw();$('ver'+b.dataset.v).focus({preventScroll:true})}
-});
 addEventListener('change',e=>{const k=e.target.dataset.c;if(k){st.c[k]=e.target.checked?1:0;save();next()}});
 addEventListener('hashchange',()=>{const i=hashDay();if(i<0)return;cur=i;draw();const p=$('plan');if(p.getBoundingClientRect().top<0)p.scrollIntoView()});
-document.addEventListener('visibilitychange',()=>document.hidden||next());
-addEventListener('claude:export',e=>e.detail.setRows('#stops',D.flatMap(d=>d.s.flatMap((l,i)=>l.map(s=>({日期:d.a,版本:d.v[i],時間:s.t+'–'+s.e,地點:s.n,類型:s.k,說明:s.d,營業:s.h||'',電話:s.p||'',導航:s.m?url(s.m):'',到下一站:s.g||''}))))));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){next();getWx()}});
 draw();
-setInterval(next,20000);
+getWx();
+setInterval(()=>{next();getWx()},20000);
 // 只有 GitHub Pages 版存離線副本
 if('serviceWorker' in navigator&&location.hostname.endsWith('.github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
